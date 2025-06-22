@@ -1,0 +1,200 @@
+body {
+    margin: 0;
+    font-family: 'Fredoka', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f0f0f0; /* Fallback background */
+    overflow: hidden;
+}
+
+.splash-screen {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-image: url('splash_background.png');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.title-container {
+    margin-bottom: 50px;
+    text-align: center;
+    position: relative;
+}
+
+.title {
+    font-size: clamp(2.5em, 8vw, 6em); /* Responsive font size */
+    color: #4A235A; /* Dark purple */
+    text-shadow: 
+        -2px -2px 0 #FFF, 
+        2px -2px 0 #FFF, 
+        -2px 2px 0 #FFF, 
+        2px 2px 0 #FFF,
+        4px 4px 0px rgba(0,0,0,0.2); /* White outline, slight shadow */
+    margin: 0;
+    padding: 0;
+    line-height: 1;
+    white-space: nowrap; /* Keep title on one line */
+}
+
+.g-letter {
+    position: relative;
+    display: inline-block;
+    color: #FF69B4; /* Pink for the G */
+    text-shadow: 
+        -2px -2px 0 #FFF, 
+        2px -2px 0 #FFF, 
+        -2px 2px 0 #FFF, 
+        2px 2px 0 #FFF,
+        4px 4px 0px rgba(0,0,0,0.2);
+}
+
+/* Googly eyes for the G */
+.g-letter::before,
+.g-letter::after {
+    content: '';
+    position: absolute;
+    background-color: white;
+    border-radius: 50%;
+    border: 1px solid black;
+    z-index: 10;
+}
+
+.g-letter::before {
+    width: 0.25em; /* Size of eye */
+    height: 0.25em;
+    top: 0.2em;
+    left: 0.05em;
+    transform: rotate(-15deg);
+    box-shadow: inset 0 0 0 0.1em black; /* Pupil */
+}
+
+.g-letter::after {
+    width: 0.25em; /* Size of eye */
+    height: 0.25em;
+    top: 0.15em;
+    left: 0.35em;
+    transform: rotate(15deg);
+    box-shadow: inset 0 0 0 0.1em black; /* Pupil */
+}
+
+
+.buttons-container {
+    display: flex;
+    flex-direction: column;
+    gap: 25px; /* Space between buttons */
+    width: 80%; /* Max width for buttons */
+    max-width: 500px;
+}
+
+.button {
+    padding: 20px 30px;
+    border-radius: 25px;
+    border: none;
+    font-size: clamp(1em, 3vw, 2em); /* Responsive font size */
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 8px 0px rgba(0,0,0,0.2); /* 3D effect */
+    color: #4A235A; /* Text color */
+}
+
+.active-button {
+    background-color: #92D32F; /* Greenish yellow */
+    color: white;
+    box-shadow: 0 8px 0px #6BB722; /* Darker green for shadow */
+    position: relative;
+    overflow: hidden;
+}
+
+.active-button:hover {
+    transform: translateY(4px); /* Press down effect */
+    box-shadow: 0 4px 0px #6BB722;
+}
+
+.active-button::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at center, rgba(255, 255, 255, 0.4) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.5s;
+    pointer-events: none;
+}
+
+.active-button:hover::before {
+    opacity: 1;
+}
+
+.checkmark {
+    margin-left: 15px;
+    font-size: 1.2em;
+    color: white; /* White checkmark */
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+.disabled-button {
+    background-color: #D3D3D3; /* Grayed out */
+    color: #888888;
+    cursor: not-allowed;
+    opacity: 0.7;
+    box-shadow: 0 8px 0px #A0A0A0; /* Darker gray for shadow */
+}
+
+.confirmation-prompt {
+    position: absolute;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background-color: #FFD700; /* Gold/Yellow */
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2.5em;
+    font-weight: 700;
+    color: #4A235A; /* Dark purple */
+    border: 5px solid #FFFFFF; /* White border */
+    box-shadow: 0 5px 0px rgba(0,0,0,0.2);
+    box-sizing: border-box;
+}
+
+/* Media queries for smaller screens */
+@media (max-width: 768px) {
+    .title {
+        font-size: clamp(2em, 10vw, 4em);
+    }
+
+    .buttons-container {
+        width: 90%;
+    }
+
+    .button {
+        padding: 15px 20px;
+        font-size: clamp(0.9em, 4vw, 1.5em);
+    }
+
+    .confirmation-prompt {
+        width: 50px;
+        height: 50px;
+        font-size: 2em;
+        bottom: 20px;
+        right: 20px;
+    }
+}
+
